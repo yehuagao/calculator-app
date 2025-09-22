@@ -1,0 +1,19 @@
+version: v1
+breaking:
+  use:
+    - FILE
+lint:
+  use:
+    - DEFAULT
+  except:
+    - PACKAGE_DIRECTORY_MATCH
+
+generate:
+  - plugin: go
+    out: gen
+    opt:
+      - paths=source_relative
+  - plugin: connect-go
+    out: gen
+    opt:
+      - paths=source_relative

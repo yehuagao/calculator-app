@@ -1,0 +1,92 @@
+syntax = "proto3";
+
+package calculator.v1;
+
+option go_package = "github.com/calculator-app/backend/proto/calculator/v1;calculatorv1";
+
+// CalculatorService provides basic arithmetic operations
+service CalculatorService {
+  // Calculate performs arithmetic operations on two operands
+  rpc Calculate(CalculateRequest) returns (CalculateResponse);
+  
+  // GetSupportedOperators returns the list of supported operators
+  rpc GetSupportedOperators(GetSupportedOperatorsRequest) returns (GetSupportedOperatorsResponse);
+  
+  // Health check endpoint
+  rpc Health(HealthRequest) returns (HealthResponse);
+}
+
+// CalculateRequest contains the operands and operator for calculation
+message CalculateRequest {
+  // First operand for the calculation
+  double operand1 = 1;
+  
+  // Second operand for the calculation  
+  double operand2 = 2;
+  
+  // Mathematical operator: "+", "-", "*", "/"
+  string operator = 3;
+}
+
+// CalculateResponse contains the result of the calculation
+message CalculateResponse {
+  // The result of the calculation
+  double result = 1;
+  
+  // Error message if calculation failed
+  optional string error = 2;
+  
+  // Additional metadata about the calculation
+  CalculationMetadata metadata = 3;
+}
+
+// CalculationMetadata provides additional information about the calculation
+message CalculationMetadata {
+  // Timestamp when the calculation was performed
+  int64 timestamp = 1;
+  
+  // Unique request ID for tracing
+  string request_id = 2;
+  
+  // Duration of calculation in nanoseconds
+  int64 duration_ns = 3;
+}
+
+// GetSupportedOperatorsRequest is empty as no parameters are needed
+message GetSupportedOperatorsRequest {}
+
+// GetSupportedOperatorsResponse contains the list of supported operators
+message GetSupportedOperatorsResponse {
+  // List of supported operators with descriptions
+  repeated OperatorInfo operators = 1;
+}
+
+// OperatorInfo describes a supported mathematical operator
+message OperatorInfo {
+  // The operator symbol (e.g., "+", "-", "*", "/")
+  string symbol = 1;
+  
+  // Human-readable name (e.g., "Addition", "Subtraction")
+  string name = 2;
+  
+  // Description of the operator
+  string description = 3;
+}
+
+// HealthRequest is empty for health checks
+message HealthRequest {}
+
+// HealthResponse indicates service health status
+message HealthResponse {
+  // Health status: "ok", "degraded", "error"
+  string status = 1;
+  
+  // Additional health information
+  optional string message = 2;
+  
+  // Service version
+  string version = 3;
+  
+  // Uptime in seconds
+  int64 uptime_seconds = 4;
+}
