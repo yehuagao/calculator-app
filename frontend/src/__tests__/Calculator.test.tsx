@@ -23,7 +23,7 @@ describe('Calculator Component', () => {
     render(<Calculator />)
     
     expect(screen.getByTestId('calculator-display')).toHaveTextContent('0')
-    expect(screen.getByText('Clear')).toBeInTheDocument()
+    expect(screen.getByText('AC')).toBeInTheDocument()
   })
 
   test('displays numbers when number buttons are clicked', async () => {
@@ -120,7 +120,7 @@ describe('Calculator Component', () => {
     expect(screen.getByTestId('calculator-display')).toHaveTextContent('123')
     
     // Click Clear
-    await user.click(screen.getByText('Clear'))
+    await user.click(screen.getByText('AC'))
     expect(screen.getByTestId('calculator-display')).toHaveTextContent('0')
   })
 
